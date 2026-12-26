@@ -245,6 +245,7 @@ body.drawer-open .drawer-scrim { opacity: 1; visibility: visible; transition: op
 .hero__meta .material-symbols-outlined { font-size: 16px; }
 
 .recent { margin-top: 44px; }
+.page--home > .recent:first-child { margin-top: 0; }
 
 .page-head { margin-bottom: 8px; }
 .page-head h1 { font-size: 28px; font-weight: 700; margin: 0 0 6px; letter-spacing: -.01em; }

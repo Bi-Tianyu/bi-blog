@@ -250,14 +250,6 @@ function renderHome() {
   const latestIdeas = IDEAS.slice(0, 2);
   app.innerHTML =
     '<div class="page page--home">' +
-      '<section class="hero">' +
-        "<h1 class=\"hero__title\">" + esc(SITE.nick) + "</h1>" +
-        '<p class="hero__subtitle">' + esc(SITE.tagline) + "</p>" +
-        '<div class="hero__meta">' +
-          "<span>" + icon("location_on") + esc(SITE.location) + "</span>" +
-          "<span>" + icon("code") + "编程 / 逆向 / 折腾" + "</span>" +
-        "</div>" +
-      "</section>" +
       '<section class="recent">' +
         '<div class="section-title"><span>最近文章</span><a class="more" href="#/articles">查看全部 ' + icon("chevron_right") + "</a></div>" +
         '<div class="post-list">' +
