@@ -43,8 +43,17 @@ window.ARTICLES = [];
 
 /* 杂物间 · 想法：短笔记
   { date: "2026-12-27", text: "一句话想法", tags: ["随想"] }
+  可选字段：title（标题）、html（受信任 HTML，例如嵌入视频的 iframe）
 */
-window.IDEAS = [];
+window.IDEAS = [
+  {
+    date: "2026-12-27",
+    title: "穷途末录",
+    text: "",
+    tags: ["视频"],
+    html: '<div class="video-embed"><iframe src="//player.bilibili.com/player.html?isOutside=true&aid=117193585008429&bvid=BV1C8tg66Ezg&cid=41481079752&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>'
+  }
+];
 
 /* 杂物间 · 设计：作品 / 设计稿卡片
   {

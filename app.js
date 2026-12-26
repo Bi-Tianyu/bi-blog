@@ -122,8 +122,10 @@ function buildSearchIndex() {
   IDEAS.forEach((it) => {
     idx.push({
       icon: "lightbulb", type: "想法",
-      title: it.text.length > 42 ? it.text.slice(0, 42) + "…" : it.text,
-      meta: it.date, text: it.text, href: "#/study/ideas"
+      title: it.title || (it.text.length > 42 ? it.text.slice(0, 42) + "…" : it.text),
+      meta: it.date,
+      text: (it.title || "") + " " + (it.text || "") + " " + stripTags(it.html || ""),
+      href: "#/study/ideas"
     });
   });
   DESIGNS.forEach((d) => {
@@ -215,6 +217,20 @@ function postRow(a) {
   "</a>";
 }
 
+function ideaItem(it, full) {
+  return '<div class="idea">' +
+    '<div class="idea__head">' +
+      (it.title ? '<h2 class="idea__title">' + esc(it.title) + "</h2>" : "") +
+      '<span class="idea__date">' + esc(it.date) + "</span>" +
+    "</div>" +
+    (it.text ? '<p class="idea__text">' + esc(it.text) + "</p>" : "") +
+    (full && it.html ? '<div class="idea__html">' + it.html + "</div>" : "") +
+    ((it.tags || []).length
+      ? '<div class="idea__foot">' + it.tags.map((t) => '<span class="chip">' + icon("tag") + esc(t) + "</span>").join("") + "</div>"
+      : "") +
+  "</div>";
+}
+
 function renderHome() {
   const latest = ARTICLES.slice(0, 5);
   const latestIdeas = IDEAS.slice(0, 2);
@@ -233,12 +249,7 @@ function renderHome() {
         '<div class="section-title"><span>杂物间 · 最近想法</span><a class="more" href="#/study/ideas">进入杂物间 ' + icon("chevron_right") + "</a></div>" +
         '<div class="idea-list">' +
           (latestIdeas.length
-            ? latestIdeas.map((it) =>
-                '<div class="idea">' +
-                  '<div class="idea__head"><span class="idea__date">' + esc(it.date) + "</span></div>" +
-                  '<p class="idea__text">' + esc(it.text) + "</p>" +
-                "</div>"
-              ).join("")
+            ? latestIdeas.map((it) => ideaItem(it, false)).join("")
             : '<div class="empty">' + icon("lightbulb") + "还没有想法</div>") +
         "</div>" +
       "</section>" +
@@ -371,15 +382,7 @@ function renderIdeas() {
       studyTabs("ideas") +
       '<div class="idea-list">' +
         (IDEAS.length
-          ? IDEAS.map((it) =>
-              '<div class="idea">' +
-                '<div class="idea__head"><span class="idea__date">' + esc(it.date) + "</span></div>" +
-                '<p class="idea__text">' + esc(it.text) + "</p>" +
-                '<div class="idea__foot">' +
-                  (it.tags || []).map((t) => '<span class="chip">' + icon("tag") + esc(t) + "</span>").join("") +
-                "</div>" +
-              "</div>"
-            ).join("")
+          ? IDEAS.map((it) => ideaItem(it, true)).join("")
           : '<div class="empty">' + icon("lightbulb") + "还没有想法</div>") +
       "</div>" +
     "</div>";
