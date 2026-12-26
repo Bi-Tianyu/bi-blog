@@ -260,41 +260,5 @@ window.DESIGNS = [
   }
 ];
 
-/* 讨论区默认话题 */
-window.TOPICS = [
-  {
-    id: "t-1",
-    title: "大家现在的博客都用什么方案？",
-    author: "路人甲",
-    time: "2026-12-23",
-    pinned: true,
-    tags: ["站点", "闲聊"],
-    body: "最近想把荒废很久的个人博客捡起来，看了看静态站点生成器、手写 HTML、还有无头 CMS，有点挑花眼。\n\n想问问大家现在都在用什么，为什么选它？",
-    replies: [
-      { name: "站长", time: "2026-12-23", text: "我现在用的是纯静态 HTML + 一个数据文件，改完刷新就能看。内容少的时候最省心。" },
-      { name: "路过", time: "2026-12-24", text: "用 Hugo，主要是快，而且不用维护 Node 环境。" }
-    ]
-  },
-  {
-    id: "t-2",
-    title: "有没有顺手的图片压缩工具推荐？",
-    author: "青椒",
-    time: "2026-12-19",
-    pinned: false,
-    tags: ["工具"],
-    body: "写文章配图经常太大，想找一个批量压缩、能保留 EXIF 或者明确去掉 EXIF 的工具，最好命令行可用。",
-    replies: [
-      { name: "站长", time: "2026-12-19", text: "命令行可以试试 ImageMagick，批量用 mogrify；要更现代一点的也有基于 Rust 的小工具。" }
-    ]
-  },
-  {
-    id: "t-3",
-    title: "个人博客还有必要保留 RSS 吗？",
-    author: "一只猫",
-    time: "2026-12-12",
-    pinned: false,
-    tags: ["站点"],
-    body: "订阅器用户越来越少，但每次看后台还是有几十个订阅请求。留着吧觉得没人用，删了又觉得可惜。",
-    replies: []
-  }
-];
+/* 讨论区默认话题：已清空（原三条示例话题已删除）。访客在本机发的新帖仍保存在 localStorage。 */
+window.TOPICS = [];

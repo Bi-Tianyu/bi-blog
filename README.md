@@ -27,7 +27,7 @@ app.js       Hash 路由、页面渲染、搜索、讨论区交互
 1. 打开 `data.js`，修改 `SITE`（昵称、简介、邮箱、社交链接等）后面的内容。
 2. `ARTICLES` 增删文章：`id` 用于链接，`content` 直接写 HTML。
 3. `IDEAS` 写短想法；`DESIGNS` 写设计卡片（`accent` 控制卡片底色和文字色）。
-4. `TOPICS` 是讨论区默认话题；只要在浏览器里发过帖或回复，后续以 localStorage 里的数据为准。
+4. `TOPICS` 是讨论区默认话题（现已清空；访客在本机发帖或回复会存进 localStorage）。
 5. 站点名称出现在 `index.html` 的 `brandName` / `footerName` 占位，`app.js` 加载时会用 `SITE.name` 覆盖。
 
 ## 本地预览

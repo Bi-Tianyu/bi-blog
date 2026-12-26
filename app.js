@@ -47,7 +47,10 @@ function loadForum() {
     const raw = localStorage.getItem(STORE_FORUM);
     if (raw) {
       const data = JSON.parse(raw);
-      if (Array.isArray(data)) return data;
+      if (Array.isArray(data)) {
+        // 清掉旧版内置的三条示例话题
+        return data.filter((t) => !["t-1", "t-2", "t-3"].includes(t && t.id));
+      }
     }
   } catch (e) {}
   return defaultTopics();
@@ -270,19 +273,21 @@ function renderHome() {
           ).join("") +
         "</div>" +
       "</section>" +
-      '<section class="recent">' +
-        '<div class="section-title"><span>讨论区</span><a class="more" href="#/forum">去聊聊 ' + icon("chevron_right") + "</a></div>" +
-        '<div class="post-list">' +
-          forumTopics.slice(0, 3).map((t) =>
-            '<a class="post-item" href="#/forum/' + esc(t.id) + '">' +
-              '<div class="post-item__row">' +
-                '<span class="post-item__title">' + esc(t.title) + "</span>" +
-                '<span class="post-item__date">' + t.replies.length + " 条回复</span>" +
-              "</div>" +
-            "</a>"
-          ).join("") +
-        "</div>" +
-      "</section>" +
+      (forumTopics.length
+        ? '<section class="recent">' +
+            '<div class="section-title"><span>讨论区</span><a class="more" href="#/forum">去聊聊 ' + icon("chevron_right") + "</a></div>" +
+            '<div class="post-list">' +
+              forumTopics.slice(0, 3).map((t) =>
+                '<a class="post-item" href="#/forum/' + esc(t.id) + '">' +
+                  '<div class="post-item__row">' +
+                    '<span class="post-item__title">' + esc(t.title) + "</span>" +
+                    '<span class="post-item__date">' + t.replies.length + " 条回复</span>" +
+                  "</div>" +
+                "</a>"
+              ).join("") +
+            "</div>" +
+          "</section>"
+        : "") +
     "</div>";
 }
 
@@ -491,7 +496,11 @@ function renderForum() {
           "</div>" +
         "</form>" +
       "</div>" +
-      '<div class="topic-list">' + list.map(topicCard).join("") + "</div>" +
+      '<div class="topic-list">' +
+        (list.length
+          ? list.map(topicCard).join("")
+          : '<div class="empty">' + icon("forum") + "还没有话题，来发第一个吧</div>") +
+      "</div>" +
     "</div>";
 
   const editor = document.getElementById("newTopicEditor");
