@@ -250,6 +250,7 @@ function renderHome() {
   const latestIdeas = IDEAS.slice(0, 2);
   app.innerHTML =
     '<div class="page page--home">' +
+      (SITE.note ? '<p class="home-note">' + esc(SITE.note) + "</p>" : "") +
       '<section class="recent">' +
         '<div class="section-title"><span>最近文章</span><a class="more" href="#/articles">查看全部 ' + icon("chevron_right") + "</a></div>" +
         '<div class="post-list">' +

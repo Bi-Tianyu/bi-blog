@@ -245,7 +245,18 @@ body.drawer-open .drawer-scrim { opacity: 1; visibility: visible; transition: op
 .hero__meta .material-symbols-outlined { font-size: 16px; }
 
 .recent { margin-top: 44px; }
-.page--home > .recent:first-child { margin-top: 0; }
+.page--home > .recent:first-child,
+.page--home > .home-note + .recent { margin-top: 0; }
+.home-note {
+  margin: 0 0 40px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 12px 12px 0;
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  font-size: 14.5px;
+  line-height: 1.8;
+}
 
 .page-head { margin-bottom: 8px; }
 .page-head h1 { font-size: 28px; font-weight: 700; margin: 0 0 6px; letter-spacing: -.01em; }
