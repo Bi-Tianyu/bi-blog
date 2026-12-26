@@ -84,7 +84,6 @@ window.DESIGNS = [
     images: [
       { src: "assets/designs/anw/ANW-CSS.png", alt: "ANW-CSS 标识", caption: "ANW-CSS · 战勤保障与物流管理部" },
       { src: "assets/designs/anw/ANW-EPI.png", alt: "ANW-EPI 标识", caption: "ANW-EPI · 多维度远征科考部" },
-      { src: "assets/designs/anw/ANW-SOF-GO.png", alt: "ANW-SOF-GO 标识", caption: "ANW-SOF-GO" },
       { src: "assets/designs/anw/ANW-SOF.png", alt: "ANW-SOF 标识", caption: "ANW-SOF · 特勤安保与武器科研部" }
     ]
   }
