@@ -442,6 +442,7 @@ function renderForum() {
   app.innerHTML =
     '<div class="page">' +
       '<div class="page-head"><h1>讨论区</h1><p>用 GitHub 账号登录后即可留言、回复和添加表情反应，内容保存在本仓库的 GitHub Discussions 中。</p></div>' +
+      '<p class="forum-tip">Giscus 评论框暂时没有上传图片按钮。需要发图的话，可以前往 <a href="https://github.com/Bi-Tianyu/bi-blog/discussions/categories/announcements" target="_blank" rel="noopener">GitHub Discussions 的 Announcements 分类</a>留言（GitHub 评论框支持直接粘贴或拖拽图片，单张不超过 10MB），这里的评论区会自动同步显示。</p>' +
       (giscusConfigured()
         ? '<div class="guestbook" id="giscusMount"></div>'
         : '<div class="empty">' + icon("chat_bubble") + "留言板尚未配置</div>") +

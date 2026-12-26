@@ -596,6 +596,15 @@ body.drawer-open .drawer-scrim { opacity: 1; visibility: visible; transition: op
 .comments__title .material-symbols-outlined { font-size: 20px; color: var(--on-surface-variant); }
 #giscusMount { min-height: 120px; }
 .guestbook { min-height: 220px; }
+.forum-tip {
+  margin: 0 0 18px;
+  padding: 11px 15px;
+  border-radius: 12px;
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
 .giscus { width: 100%; }
 .giscus-frame { width: 100%; border: none; }
 
