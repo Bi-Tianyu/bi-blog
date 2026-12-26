@@ -7,7 +7,7 @@ const ARTICLES = window.ARTICLES || [];
 const IDEAS = window.IDEAS || [];
 const DESIGNS = window.DESIGNS || [];
 const STORE_THEME = "mysite:theme";
-const STORE_FORUM = "mysite:forum";
+const GUESTBOOK_TERM = "留言板";
 
 const app = document.getElementById("app");
 
@@ -37,30 +37,6 @@ function stripTags(html) {
   d.innerHTML = html || "";
   return d.textContent || "";
 }
-
-/* ---------- 讨论区数据（localStorage 持久化） ---------- */
-function defaultTopics() {
-  return JSON.parse(JSON.stringify(window.TOPICS || []));
-}
-function loadForum() {
-  try {
-    const raw = localStorage.getItem(STORE_FORUM);
-    if (raw) {
-      const data = JSON.parse(raw);
-      if (Array.isArray(data)) {
-        // 清掉旧版内置的三条示例话题
-        return data.filter((t) => !["t-1", "t-2", "t-3"].includes(t && t.id));
-      }
-    }
-  } catch (e) {}
-  return defaultTopics();
-}
-function saveForum() {
-  try {
-    localStorage.setItem(STORE_FORUM, JSON.stringify(forumTopics));
-  } catch (e) {}
-}
-let forumTopics = loadForum();
 
 /* ---------- 顶栏 / 主题 ---------- */
 const topbar = document.getElementById("topbar");
@@ -156,13 +132,6 @@ function buildSearchIndex() {
       title: d.title, meta: d.badge || "",
       text: d.title + " " + (d.desc || "") + " " + stripTags(d.body || ""),
       href: "#/study/designs/" + d.id
-    });
-  });
-  forumTopics.forEach((t) => {
-    idx.push({
-      icon: "forum", type: "讨论",
-      title: t.title, meta: t.author || "",
-      text: t.title + " " + (t.body || ""), href: "#/forum/" + t.id
     });
   });
   return idx;
@@ -273,21 +242,6 @@ function renderHome() {
             : '<div class="empty">' + icon("lightbulb") + "还没有想法</div>") +
         "</div>" +
       "</section>" +
-      (forumTopics.length
-        ? '<section class="recent">' +
-            '<div class="section-title"><span>讨论区</span><a class="more" href="#/forum">去聊聊 ' + icon("chevron_right") + "</a></div>" +
-            '<div class="post-list">' +
-              forumTopics.slice(0, 3).map((t) =>
-                '<a class="post-item" href="#/forum/' + esc(t.id) + '">' +
-                  '<div class="post-item__row">' +
-                    '<span class="post-item__title">' + esc(t.title) + "</span>" +
-                    '<span class="post-item__date">' + t.replies.length + " 条回复</span>" +
-                  "</div>" +
-                "</a>"
-              ).join("") +
-            "</div>" +
-          "</section>"
-        : "") +
     "</div>";
 }
 
@@ -483,162 +437,16 @@ function renderDesignDetail(id) {
     "</article></div>";
 }
 
-/* ---------- 页面：讨论区 ---------- */
-function sortedTopics() {
-  return forumTopics.slice().sort((a, b) => {
-    if (!!b.pinned !== !!a.pinned) return b.pinned ? 1 : -1;
-    return String(b.time).localeCompare(String(a.time));
-  });
-}
-
-function topicCard(t) {
-  return '<a class="topic-card" href="#/forum/' + esc(t.id) + '">' +
-    '<span class="avatar' + (t.author === SITE.nick ? "" : " avatar--alt") + '">' + esc(initials(t.author)) + "</span>" +
-    '<div class="topic-card__body">' +
-      '<div class="topic-card__title">' +
-        (t.pinned ? '<span class="pin-badge">置顶</span>' : "") +
-        esc(t.title) +
-      "</div>" +
-      '<div class="topic-card__meta">' +
-        "<span>" + icon("person") + esc(t.author || "匿名") + "</span>" +
-        "<span>" + icon("schedule") + esc(t.time) + "</span>" +
-        "<span>" + icon("chat_bubble") + t.replies.length + " 条回复</span>" +
-      "</div>" +
-    "</div>" +
-  "</a>";
-}
-
+/* ---------- 页面：讨论区（Giscus 留言板） ---------- */
 function renderForum() {
-  const list = sortedTopics();
   app.innerHTML =
     '<div class="page">' +
-      '<div class="page-head"><h1>讨论区</h1><p>对文章有疑问，或者单纯想聊两句，都可以在这里开帖。</p></div>' +
-      '<div class="forum-toolbar">' +
-        '<span style="color:var(--on-surface-variant);font-size:13px">共 ' + list.length + " 个话题</span>" +
-        '<button class="btn" id="newTopicBtn" type="button">' + icon("add") + "发起讨论</button>" +
-      "</div>" +
-      '<div class="editor" id="newTopicEditor" hidden>' +
-        "<h3>发起新讨论</h3>" +
-        '<form id="newTopicForm">' +
-          '<div class="field"><label for="ntName">昵称（可留空，默认匿名访客）</label><input id="ntName" maxlength="24" placeholder="你的昵称"></div>' +
-          '<div class="field"><label for="ntTitle">标题</label><input id="ntTitle" maxlength="80" required placeholder="想聊什么？"></div>' +
-          '<div class="field"><label for="ntBody">内容</label><textarea id="ntBody" required placeholder="说说你的问题或看法…"></textarea></div>' +
-          '<div class="form-row">' +
-            '<span class="hint">讨论内容保存在本机浏览器中</span>' +
-            '<span><button class="btn btn--text" type="button" id="cancelTopicBtn">取消</button> <button class="btn" type="submit">发布</button></span>' +
-          "</div>" +
-        "</form>" +
-      "</div>" +
-      '<div class="topic-list">' +
-        (list.length
-          ? list.map(topicCard).join("")
-          : '<div class="empty">' + icon("forum") + "还没有话题，来发第一个吧</div>") +
-      "</div>" +
+      '<div class="page-head"><h1>讨论区</h1><p>用 GitHub 账号登录后即可留言、回复和添加表情反应，内容保存在本仓库的 GitHub Discussions 中。</p></div>' +
+      (giscusConfigured()
+        ? '<div class="guestbook" id="giscusMount"></div>'
+        : '<div class="empty">' + icon("chat_bubble") + "留言板尚未配置</div>") +
     "</div>";
-
-  const editor = document.getElementById("newTopicEditor");
-  document.getElementById("newTopicBtn").addEventListener("click", () => {
-    editor.hidden = !editor.hidden;
-    if (!editor.hidden) document.getElementById("ntTitle").focus();
-  });
-  document.getElementById("cancelTopicBtn").addEventListener("click", () => { editor.hidden = true; });
-  document.getElementById("newTopicForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("ntName").value.trim() || "匿名访客";
-    const title = document.getElementById("ntTitle").value.trim();
-    const body = document.getElementById("ntBody").value.trim();
-    if (!title || !body) return;
-    const topic = {
-      id: "t-" + Date.now(),
-      title: title,
-      author: name,
-      time: today(),
-      pinned: false,
-      tags: [],
-      body: body,
-      replies: []
-    };
-    forumTopics.unshift(topic);
-    saveForum();
-    searchIndexCache = null;
-    location.hash = "#/forum/" + topic.id;
-  });
-}
-
-function renderThread(id) {
-  const t = forumTopics.find((x) => x.id === id);
-  if (!t) return renderNotFound("话题不存在");
-
-  app.innerHTML =
-    '<div class="page">' +
-      '<a class="article__back" href="#/forum">' + icon("arrow_back") + "返回讨论区</a>" +
-      '<article class="thread">' +
-        '<div class="thread__head">' +
-          '<span class="avatar' + (t.author === SITE.nick ? "" : " avatar--alt") + '">' + esc(initials(t.author)) + "</span>" +
-          "<div>" +
-            '<h1 class="thread__title">' + (t.pinned ? '<span class="pin-badge">置顶</span> ' : "") + esc(t.title) + "</h1>" +
-            '<div class="thread__meta">' + esc(t.author || "匿名") + " · " + esc(t.time) + " · " + t.replies.length + " 条回复</div>" +
-          "</div>" +
-          '<button class="icon-btn thread__del" id="deleteTopicBtn" type="button" aria-label="删除话题" title="删除话题">' + icon("delete") + "</button>" +
-        "</div>" +
-        '<div class="thread__body">' + esc(t.body) + "</div>" +
-      "</article>" +
-      '<div class="thread" id="replyList">' +
-        (t.replies.length
-          ? t.replies.map((r, idx) =>
-              '<div class="reply">' +
-                '<span class="avatar' + (r.name === SITE.nick ? "" : " avatar--alt") + '">' + esc(initials(r.name)) + "</span>" +
-                "<div style=\"flex:1;min-width:0\">" +
-                  '<div class="reply__head">' +
-                    '<span class="reply__name">' + esc(r.name) + '</span><span class="reply__time">' + esc(r.time) + "</span>" +
-                    '<button class="icon-btn reply__del" type="button" data-del-reply="' + idx + '" aria-label="删除回复" title="删除回复">' + icon("delete") + "</button>" +
-                  "</div>" +
-                  '<p class="reply__text">' + esc(r.text) + "</p>" +
-                "</div>" +
-              "</div>"
-            ).join("")
-          : '<div class="empty">' + icon("chat_bubble") + "还没有回复，来说两句吧</div>") +
-      "</div>" +
-      '<div class="editor">' +
-        "<h3>回复</h3>" +
-        '<form id="replyForm">' +
-          '<div class="field"><label for="rpName">昵称（可留空）</label><input id="rpName" maxlength="24" placeholder="匿名访客"></div>' +
-          '<div class="field"><label for="rpText">内容</label><textarea id="rpText" required placeholder="写下你的回复…"></textarea></div>' +
-          '<div class="form-row">' +
-            '<span class="hint">回复保存在本机浏览器中</span>' +
-            '<button class="btn" type="submit">' + icon("send") + "发表回复</button>" +
-          "</div>" +
-        "</form>" +
-      "</div>" +
-    "</div>";
-
-  document.getElementById("replyForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("rpName").value.trim() || "匿名访客";
-    const text = document.getElementById("rpText").value.trim();
-    if (!text) return;
-    t.replies.push({ name: name, time: today(), text: text });
-    saveForum();
-    renderThread(id);
-  });
-
-  document.getElementById("deleteTopicBtn").addEventListener("click", () => {
-    if (!confirm("确定删除这个话题和它的全部回复吗？")) return;
-    forumTopics = forumTopics.filter((x) => x.id !== id);
-    saveForum();
-    searchIndexCache = null;
-    location.hash = "#/forum";
-  });
-
-  app.querySelectorAll("[data-del-reply]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const idx = Number(btn.getAttribute("data-del-reply"));
-      if (!confirm("确定删除这条回复吗？")) return;
-      t.replies.splice(idx, 1);
-      saveForum();
-      renderThread(id);
-    });
-  });
+  mountGiscus(GUESTBOOK_TERM);
 }
 
 /* ---------- 页面：简介 ---------- */
@@ -698,8 +506,7 @@ function render() {
       else renderDesigns();
     } else renderIdeas();
   } else if (seg[0] === "forum") {
-    if (seg[1]) renderThread(seg[1]);
-    else renderForum();
+    renderForum();
   } else if (seg[0] === "about") {
     renderAbout();
   } else {

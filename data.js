@@ -89,10 +89,5 @@ window.DESIGNS = [
   }
 ];
 
-/* 讨论区默认话题（已清空）。访客在本机发的新帖保存在 localStorage。
-  {
-    id: "t-xxx", title: "话题标题", author: "昵称", time: "2026-12-27",
-    pinned: false, tags: [], body: "正文", replies: [{ name, time, text }]
-  }
-*/
+/* 讨论区已改用 Giscus 留言板（挂在 GitHub Discussions），不再使用本地话题数据 */
 window.TOPICS = [];
