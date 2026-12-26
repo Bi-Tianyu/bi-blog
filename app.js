@@ -598,7 +598,6 @@ function renderAbout() {
       '<h1 class="about__name">' + esc(SITE.nick) + "</h1>" +
       '<div class="prose">' +
         "<p>" + esc(SITE.tagline) + "</p>" +
-        "<p>这里写技术笔记、逆向分析过程和项目经验，也会记下一些随想。这个站点本身也是手写 HTML / CSS / JS 搭出来的。</p>" +
       "</div>" +
       '<section class="about-section">' +
         "<h2>信息</h2>" +
@@ -613,7 +612,11 @@ function renderAbout() {
         "<h2>社交媒体</h2>" +
         '<ul class="social-list">' +
           (SITE.social || []).map((s) =>
-            "<li><strong>" + esc(s.label) + "</strong>：<a href=\"" + esc(s.url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(s.url) + "</a></li>"
+            "<li><strong>" + esc(s.label) + "</strong>：" +
+              (s.url
+                ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.url) + "</a>"
+                : esc(s.text || "")) +
+            "</li>"
           ).join("") +
         "</ul>" +
       "</section>" +

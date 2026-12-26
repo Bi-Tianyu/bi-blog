@@ -5,16 +5,16 @@
 window.SITE = {
   name: "我的小站",
   nick: "站长",
-  tagline: "这里是一名编程爱好者的个人主页，持续记录技术笔记、逆向分析、项目经验与随想。",
+  tagline: "只是一个臭打游戏的",
   note: "最近读了 cubk 的文章“AI不会说人话是因为AI患上了疯牛病”，看到了结语。于是有感而发，借助工具创作了这个博客，发一发自己的想法，仅此而已。",
-  email: "hello@example.com",
+  email: "Bi_Tianyu@outlook.com",
   location: "中国 · 某地",
-  birth: "2000 年",
-  languages: "普通话（母语）、英语",
+  birth: "2008年",
+  languages: "普通话（母语）",
   social: [
-    { label: "GitHub", url: "https://github.com/" },
-    { label: "Twitter", url: "https://x.com/" },
-    { label: "RSS", url: "#/feed.xml" }
+    { label: "QQ", text: "2774726945" },
+    { label: "B站", url: "https://space.bilibili.com/641302197" },
+    { label: "抖音", text: "21629885729" }
   ]
 };
 
