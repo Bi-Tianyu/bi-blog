@@ -531,6 +531,13 @@ body.drawer-open .drawer-scrim { opacity: 1; visibility: visible; transition: op
 .thread__title { font-size: 21px; font-weight: 650; margin: 0 0 4px; line-height: 1.4; }
 .thread__meta { color: var(--on-surface-variant); font-size: 12.5px; }
 .thread__body { font-size: 15px; line-height: 1.75; white-space: pre-wrap; margin: 10px 0 4px; }
+.thread__del { margin-left: auto; flex: none; color: var(--on-surface-variant); }
+.thread__del:hover { color: #b3261e; background: color-mix(in srgb, #b3261e 10%, transparent); }
+.reply__del { margin-left: auto; width: 30px; height: 30px; flex: none; color: var(--on-surface-variant); }
+.reply__del .material-symbols-outlined { font-size: 17px; }
+.reply__del:hover { color: #b3261e; background: color-mix(in srgb, #b3261e 10%, transparent); }
+[data-theme="dark"] .thread__del:hover,
+[data-theme="dark"] .reply__del:hover { color: #ffb4ab; }
 .reply { display: flex; gap: 12px; padding: 16px 4px; border-top: 1px solid var(--outline-variant); }
 .reply:first-child { border-top: none; }
 .reply__head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 2px; }

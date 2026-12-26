@@ -579,16 +579,20 @@ function renderThread(id) {
             '<h1 class="thread__title">' + (t.pinned ? '<span class="pin-badge">置顶</span> ' : "") + esc(t.title) + "</h1>" +
             '<div class="thread__meta">' + esc(t.author || "匿名") + " · " + esc(t.time) + " · " + t.replies.length + " 条回复</div>" +
           "</div>" +
+          '<button class="icon-btn thread__del" id="deleteTopicBtn" type="button" aria-label="删除话题" title="删除话题">' + icon("delete") + "</button>" +
         "</div>" +
         '<div class="thread__body">' + esc(t.body) + "</div>" +
       "</article>" +
       '<div class="thread" id="replyList">' +
         (t.replies.length
-          ? t.replies.map((r) =>
+          ? t.replies.map((r, idx) =>
               '<div class="reply">' +
                 '<span class="avatar' + (r.name === SITE.nick ? "" : " avatar--alt") + '">' + esc(initials(r.name)) + "</span>" +
                 "<div style=\"flex:1;min-width:0\">" +
-                  '<div class="reply__head"><span class="reply__name">' + esc(r.name) + '</span><span class="reply__time">' + esc(r.time) + "</span></div>" +
+                  '<div class="reply__head">' +
+                    '<span class="reply__name">' + esc(r.name) + '</span><span class="reply__time">' + esc(r.time) + "</span>" +
+                    '<button class="icon-btn reply__del" type="button" data-del-reply="' + idx + '" aria-label="删除回复" title="删除回复">' + icon("delete") + "</button>" +
+                  "</div>" +
                   '<p class="reply__text">' + esc(r.text) + "</p>" +
                 "</div>" +
               "</div>"
@@ -616,6 +620,24 @@ function renderThread(id) {
     t.replies.push({ name: name, time: today(), text: text });
     saveForum();
     renderThread(id);
+  });
+
+  document.getElementById("deleteTopicBtn").addEventListener("click", () => {
+    if (!confirm("确定删除这个话题和它的全部回复吗？")) return;
+    forumTopics = forumTopics.filter((x) => x.id !== id);
+    saveForum();
+    searchIndexCache = null;
+    location.hash = "#/forum";
+  });
+
+  app.querySelectorAll("[data-del-reply]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.getAttribute("data-del-reply"));
+      if (!confirm("确定删除这条回复吗？")) return;
+      t.replies.splice(idx, 1);
+      saveForum();
+      renderThread(id);
+    });
   });
 }
 
