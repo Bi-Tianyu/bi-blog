@@ -260,17 +260,23 @@ function renderHome() {
       "</section>" +
       '<section class="recent">' +
         '<div class="section-title"><span>最近文章</span><a class="more" href="#/articles">查看全部 ' + icon("chevron_right") + "</a></div>" +
-        '<div class="post-list">' + latest.map(postRow).join("") + "</div>" +
+        '<div class="post-list">' +
+          (latest.length
+            ? latest.map(postRow).join("")
+            : '<div class="empty">' + icon("article") + "还没有文章</div>") +
+        "</div>" +
       "</section>" +
       '<section class="recent">' +
         '<div class="section-title"><span>杂物间 · 最近想法</span><a class="more" href="#/study/ideas">进入杂物间 ' + icon("chevron_right") + "</a></div>" +
         '<div class="idea-list">' +
-          latestIdeas.map((it) =>
-            '<div class="idea">' +
-              '<div class="idea__head"><span class="idea__date">' + esc(it.date) + "</span></div>" +
-              '<p class="idea__text">' + esc(it.text) + "</p>" +
-            "</div>"
-          ).join("") +
+          (latestIdeas.length
+            ? latestIdeas.map((it) =>
+                '<div class="idea">' +
+                  '<div class="idea__head"><span class="idea__date">' + esc(it.date) + "</span></div>" +
+                  '<p class="idea__text">' + esc(it.text) + "</p>" +
+                "</div>"
+              ).join("")
+            : '<div class="empty">' + icon("lightbulb") + "还没有想法</div>") +
         "</div>" +
       "</section>" +
       (forumTopics.length
@@ -306,12 +312,14 @@ function renderArticles(params) {
   app.innerHTML =
     '<div class="page">' +
       '<div class="page-head"><h1>文章</h1><p>长一点的内容：技术笔记、逆向分析、项目记录和随笔。</p></div>' +
-      '<div class="filter-bar">' +
-        '<button class="filter-chip' + (!activeTag ? " active" : "") + '" data-tag="">全部 ' + ARTICLES.length + "</button>" +
-        tags.map((t) =>
-          '<button class="filter-chip' + (activeTag === t ? " active" : "") + '" data-tag="' + esc(t) + '">' + esc(t) + "</button>"
-        ).join("") +
-      "</div>" +
+      (tags.length
+        ? '<div class="filter-bar">' +
+            '<button class="filter-chip' + (!activeTag ? " active" : "") + '" data-tag="">全部 ' + ARTICLES.length + "</button>" +
+            tags.map((t) =>
+              '<button class="filter-chip' + (activeTag === t ? " active" : "") + '" data-tag="' + esc(t) + '">' + esc(t) + "</button>"
+            ).join("") +
+          "</div>"
+        : "") +
       '<div class="post-list">' +
         (list.length ? list.map((a) =>
           '<a class="post-item" href="#/articles/' + esc(a.id) + '">' +
@@ -324,7 +332,7 @@ function renderArticles(params) {
               (a.tags || []).map((t) => '<span class="chip">' + icon("tag") + esc(t) + "</span>").join("") +
             "</div>" +
           "</a>"
-        ).join("") : '<div class="empty">' + icon("search_off") + "这个标签下还没有文章</div>") +
+        ).join("") : '<div class="empty">' + icon("article") + (activeTag ? "这个标签下还没有文章" : "还没有文章") + "</div>") +
       "</div>" +
     "</div>";
 
@@ -414,15 +422,17 @@ function renderIdeas() {
       '<div class="page-head"><h1>杂物间</h1><p>不成篇的东西放这里：一些念头、一些界面和配色。</p></div>' +
       studyTabs("ideas") +
       '<div class="idea-list">' +
-        IDEAS.map((it) =>
-          '<div class="idea">' +
-            '<div class="idea__head"><span class="idea__date">' + esc(it.date) + "</span></div>" +
-            '<p class="idea__text">' + esc(it.text) + "</p>" +
-            '<div class="idea__foot">' +
-              (it.tags || []).map((t) => '<span class="chip">' + icon("tag") + esc(t) + "</span>").join("") +
-            "</div>" +
-          "</div>"
-        ).join("") +
+        (IDEAS.length
+          ? IDEAS.map((it) =>
+              '<div class="idea">' +
+                '<div class="idea__head"><span class="idea__date">' + esc(it.date) + "</span></div>" +
+                '<p class="idea__text">' + esc(it.text) + "</p>" +
+                '<div class="idea__foot">' +
+                  (it.tags || []).map((t) => '<span class="chip">' + icon("tag") + esc(t) + "</span>").join("") +
+                "</div>" +
+              "</div>"
+            ).join("")
+          : '<div class="empty">' + icon("lightbulb") + "还没有想法</div>") +
       "</div>" +
     "</div>";
 }
@@ -432,21 +442,23 @@ function renderDesigns() {
     '<div class="page page--wide">' +
       '<div class="page-head"><h1>杂物间</h1><p>不成篇的东西放这里：一些念头、一些界面和配色。</p></div>' +
       studyTabs("designs") +
-      '<div class="design-grid">' +
-        DESIGNS.map((d, i) => {
-          const ac = d.accent || { bg: "#eef1f6", ink: "#1d1f24" };
-          return '<article class="design-card" style="--card-bg:' + esc(ac.bg) + ";--card-ink:" + esc(ac.ink) + '">' +
-            '<span class="design-card__art">' + icon(d.icon || "design_services") + "</span>" +
-            '<span class="design-card__badge">' + esc(d.badge || "") + "</span>" +
-            '<h2 class="design-card__title">' + esc(d.title) + "</h2>" +
-            '<p class="design-card__desc">' + esc(d.desc || "") + "</p>" +
-            '<div class="design-card__foot">' +
-              "<span>" + (d.tags || []).map((t) => esc(t)).join(" · ") + "</span>" +
-              icon("arrow_outward") +
-            "</div>" +
-          "</article>";
-        }).join("") +
-      "</div>" +
+      (DESIGNS.length
+        ? '<div class="design-grid">' +
+            DESIGNS.map((d) => {
+              const ac = d.accent || { bg: "#eef1f6", ink: "#1d1f24" };
+              return '<article class="design-card" style="--card-bg:' + esc(ac.bg) + ";--card-ink:" + esc(ac.ink) + '">' +
+                '<span class="design-card__art">' + icon(d.icon || "design_services") + "</span>" +
+                '<span class="design-card__badge">' + esc(d.badge || "") + "</span>" +
+                '<h2 class="design-card__title">' + esc(d.title) + "</h2>" +
+                '<p class="design-card__desc">' + esc(d.desc || "") + "</p>" +
+                '<div class="design-card__foot">' +
+                  "<span>" + (d.tags || []).map((t) => esc(t)).join(" · ") + "</span>" +
+                  icon("arrow_outward") +
+                "</div>" +
+              "</article>";
+            }).join("") +
+          "</div>"
+        : '<div class="empty">' + icon("palette") + "还没有设计</div>") +
     "</div>";
 }
 

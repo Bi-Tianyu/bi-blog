@@ -1,6 +1,9 @@
 # 我的小站
 
-仿 cubk.cn 风格的个人博客原型：Material 3（azure 配色）、零构建、纯静态 HTML/CSS/JS。
+仿 cubk.cn 风格的个人博客：Material 3（azure 配色）、零构建、纯静态 HTML/CSS/JS。
+站点已部署在 GitHub Pages：<https://bi-tianyu.github.io/bi-blog/>。
+
+> 当前内容状态：文章、想法、设计卡片和讨论区默认话题均为空（示例内容已全部删除），`data.js` 里保留了各内容类型的填写格式示例。
 
 ## 五个板块
 
