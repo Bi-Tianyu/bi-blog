@@ -620,14 +620,6 @@ function renderAbout() {
           ).join("") +
         "</ul>" +
       "</section>" +
-      '<section class="about-section">' +
-        "<h2>这个站点</h2>" +
-        '<ul class="info-list">' +
-          "<li><strong>板块</strong>：主页、文章、杂物间（想法 / 设计）、讨论区、简介</li>" +
-          "<li><strong>风格</strong>：Material 3 · azure 配色，支持浅色 / 深色</li>" +
-          "<li><strong>技术</strong>：零构建，纯静态 HTML + CSS + JS</li>" +
-        "</ul>" +
-      "</section>" +
     "</div>";
 }
 
