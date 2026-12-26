@@ -8,7 +8,7 @@ window.SITE = {
   tagline: "只是一个臭打游戏的",
   note: "最近读了 cubk 的文章“AI不会说人话是因为AI患上了疯牛病”，看到了结语。于是有感而发，借助工具创作了这个博客，发一发自己的想法，仅此而已。",
   email: "Bi_Tianyu@outlook.com",
-  location: "中国 · 某地",
+  location: "河北",
   birth: "2008年",
   languages: "普通话（母语）",
   social: [
