@@ -54,10 +54,41 @@ window.IDEAS = [];
     desc: "一两句说明",
     tags: ["Web", "CSS"],
     accent: { bg: "#e8f0fe", ink: "#173a64" },  // 卡片底色与文字色
-    icon: "palette"                              // Material Symbols 图标名
+    icon: "palette",                             // Material Symbols 图标名
+    body: `<p>详情页文字（可选，HTML）</p>`,
+    images: [                                    // 详情页图片（可选，显示在文字之后）
+      { src: "assets/designs/xxx/a.png", alt: "说明", caption: "图注" }
+    ]
   }
 */
-window.DESIGNS = [];
+window.DESIGNS = [
+  {
+    id: "anw",
+    title: "ANW — 行政通告与仓储网",
+    badge: "设定",
+    desc: "Administrator Notice Warehouse 行政通告与仓储网 / Ascendant Nexus Worldwide 次级 升腾枢纽全球，以及 CSS、SOF、EPI 三个部门的标识。",
+    tags: ["ANW", "设定", "标识"],
+    accent: { bg: "#e3f3fc", ink: "#0a3a52" },
+    icon: "grid_view",
+    body: `
+<p>Administrator Notice Warehouse 行政通告与仓储网</p>
+<p>Ascendant Nexus Worldwide 次级 升腾枢纽全球</p>
+<p>ANW Registered Asset / ANW Network | ANW 注册资产 / ANW 网络</p>
+<p>Ethan Cole</p>
+<ul>
+  <li>ANW-CSS：战勤保障与物流管理部（战勤保障部）— CSS / 战保 / 后勤</li>
+  <li>ANW-SOF：特勤安保与武器科研部（特勤武研部）— SOF / 武保 / 特勤</li>
+  <li>ANW-EPI：多维度远征科考部（远征科考部）— EPI / 科考队 / 远征组</li>
+</ul>
+<p>联合授权的交战规则（ROE）：CSS（物流）、EPI（科学）和 SOF（安全）</p>`,
+    images: [
+      { src: "assets/designs/anw/ANW-CSS.png", alt: "ANW-CSS 标识", caption: "ANW-CSS · 战勤保障与物流管理部" },
+      { src: "assets/designs/anw/ANW-EPI.png", alt: "ANW-EPI 标识", caption: "ANW-EPI · 多维度远征科考部" },
+      { src: "assets/designs/anw/ANW-SOF-GO.png", alt: "ANW-SOF-GO 标识", caption: "ANW-SOF-GO" },
+      { src: "assets/designs/anw/ANW-SOF.png", alt: "ANW-SOF 标识", caption: "ANW-SOF · 特勤安保与武器科研部" }
+    ]
+  }
+];
 
 /* 讨论区默认话题（已清空）。访客在本机发的新帖保存在 localStorage。
   {

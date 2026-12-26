@@ -154,7 +154,8 @@ function buildSearchIndex() {
     idx.push({
       icon: "palette", type: "设计",
       title: d.title, meta: d.badge || "",
-      text: d.title + " " + (d.desc || ""), href: "#/study/designs"
+      text: d.title + " " + (d.desc || "") + " " + stripTags(d.body || ""),
+      href: "#/study/designs/" + d.id
     });
   });
   forumTopics.forEach((t) => {
@@ -439,7 +440,7 @@ function renderDesigns() {
         ? '<div class="design-grid">' +
             DESIGNS.map((d) => {
               const ac = d.accent || { bg: "#eef1f6", ink: "#1d1f24" };
-              return '<article class="design-card" style="--card-bg:' + esc(ac.bg) + ";--card-ink:" + esc(ac.ink) + '">' +
+              return '<a class="design-card" href="#/study/designs/' + esc(d.id) + '" style="--card-bg:' + esc(ac.bg) + ";--card-ink:" + esc(ac.ink) + '">' +
                 '<span class="design-card__art">' + icon(d.icon || "design_services") + "</span>" +
                 '<span class="design-card__badge">' + esc(d.badge || "") + "</span>" +
                 '<h2 class="design-card__title">' + esc(d.title) + "</h2>" +
@@ -448,11 +449,38 @@ function renderDesigns() {
                   "<span>" + (d.tags || []).map((t) => esc(t)).join(" · ") + "</span>" +
                   icon("arrow_outward") +
                 "</div>" +
-              "</article>";
+              "</a>";
             }).join("") +
           "</div>"
         : '<div class="empty">' + icon("palette") + "还没有设计</div>") +
     "</div>";
+}
+
+function renderDesignDetail(id) {
+  const d = DESIGNS.find((x) => x.id === id);
+  if (!d) return renderNotFound("设计不存在");
+  const ac = d.accent || { bg: "#eef1f6", ink: "#1d1f24" };
+  app.innerHTML =
+    '<div class="page"><article class="design-detail">' +
+      '<a class="article__back" href="#/study/designs">' + icon("arrow_back") + "返回设计</a>" +
+      '<header class="design-detail__head" style="--card-bg:' + esc(ac.bg) + ";--card-ink:" + esc(ac.ink) + '">' +
+        '<span class="design-card__badge">' + esc(d.badge || "") + "</span>" +
+        '<h1 class="design-detail__title">' + esc(d.title) + "</h1>" +
+        (d.desc ? '<p class="design-detail__desc">' + esc(d.desc) + "</p>" : "") +
+        (d.tags && d.tags.length
+          ? '<div class="design-detail__tags">' + d.tags.map((t) => '<span class="chip">' + icon("tag") + esc(t) + "</span>").join("") + "</div>"
+          : "") +
+      "</header>" +
+      (d.body ? '<div class="prose design-detail__body">' + d.body + "</div>" : "") +
+      (d.images && d.images.length
+        ? '<div class="design-gallery">' + d.images.map((im) =>
+            '<figure class="design-figure">' +
+              '<div class="design-figure__img"><img src="' + esc(im.src) + '" alt="' + esc(im.alt || "") + '" loading="lazy"></div>' +
+              (im.caption ? "<figcaption>" + esc(im.caption) + "</figcaption>" : "") +
+            "</figure>"
+          ).join("") + "</div>"
+        : "") +
+    "</article></div>";
 }
 
 /* ---------- 页面：讨论区 ---------- */
@@ -643,8 +671,10 @@ function render() {
     if (seg[1]) renderArticle(seg[1]);
     else renderArticles(params);
   } else if (seg[0] === "study") {
-    if (seg[1] === "designs") renderDesigns();
-    else renderIdeas();
+    if (seg[1] === "designs") {
+      if (seg[2]) renderDesignDetail(seg[2]);
+      else renderDesigns();
+    } else renderIdeas();
   } else if (seg[0] === "forum") {
     if (seg[1]) renderThread(seg[1]);
     else renderForum();

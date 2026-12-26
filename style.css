@@ -432,6 +432,60 @@ body.drawer-open .drawer-scrim { opacity: 1; visibility: visible; transition: op
 }
 .design-card__art .material-symbols-outlined { font-size: 24px; }
 
+/* ---------- 设计详情 ---------- */
+.design-detail__head {
+  --card-bg: #eef1f6;
+  --card-ink: #1d1f24;
+  position: relative;
+  padding: 26px 26px 22px;
+  border-radius: 24px;
+  background-color: var(--card-bg);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--card-ink) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--card-ink) 7%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--card-ink);
+}
+.design-detail__title { font-size: 27px; font-weight: 700; line-height: 1.3; margin: 12px 0 8px; }
+.design-detail__desc { margin: 0; font-size: 15px; line-height: 1.7; color: color-mix(in srgb, var(--card-ink) 80%, transparent); }
+.design-detail__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.design-detail__body { margin-top: 26px; }
+
+.design-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+.design-figure { margin: 0; }
+.design-figure__img {
+  background: #ffffff;
+  border: 1px solid var(--outline-variant);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.design-figure__img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 512px;
+  image-rendering: pixelated;
+}
+.design-figure figcaption {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--on-surface-variant);
+  text-align: center;
+  line-height: 1.5;
+}
+@media (max-width: 600px) {
+  .design-gallery { grid-template-columns: 1fr; }
+  .design-detail__title { font-size: 23px; }
+}
+
 /* ---------- 讨论区 ---------- */
 .forum-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0; }
 .btn {
