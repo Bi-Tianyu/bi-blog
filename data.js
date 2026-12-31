@@ -39,7 +39,31 @@ window.GISCUS = {
     content: `<p>正文 HTML：支持 h2 / h3 / p / ul / pre / code / blockquote / img</p>`
   }
 */
-window.ARTICLES = [];
+window.ARTICLES = [
+  {
+    id: "obs-wayland-hotkeys",
+    title: "解决linux中 OBS 在 Wayland 下无法在后台捕获全局快捷键的问题",
+    date: "2026-08-24",
+    tags: ["OBS", "Linux", "Wayland"],
+    excerpt: "一款 OBS Studio 插件，用于将 OBS 热键与 Wayland 全局快捷键门户集成。",
+    content: `
+<p><a href="https://github.com/leia-uwu/obs-wayland-hotkeys" target="_blank" rel="noopener">项目链接</a></p>
+<p>一款 OBS Studio 插件，用于将 OBS 热键与 Wayland 全局快捷键门户集成。</p>
+<h2>安装方法</h2>
+<p>1 打开软件管理器或终端。</p>
+<p>2 安装 <strong>OBS Studio</strong> Flatpak 版本。</p>
+<p>3 在插件/扩展列表中查找 <strong>OBS Wayland Hotkeys</strong> 并安装它。</p>
+<p><img src="assets/articles/obs-wayland-hotkeys/img1.png" alt="Wayland Hotkeys 插件安装界面"></p>
+<p>Flatpak的安装请参考: <a href="https://flathub.org/en/setup" target="_blank" rel="noopener">https://flathub.org/en/setup</a></p>
+<p><strong>OBS Studio</strong> Flatpak 版本 安装命令：<code>flatpak install flathub com.obsproject.Studio</code></p>
+<p>插件安装命令：<code>flatpak install flathub com.obsproject.Studio.Plugin.WaylandHotkeys</code></p>
+<h2>注意</h2>
+<p>快捷键的添加应从</p>
+<p><strong>系统设置 → 键盘 → 快捷键 → OBS Studio</strong> 进行修改。</p>
+<p>如图示</p>
+<p><img src="assets/articles/obs-wayland-hotkeys/img2.png" alt="系统设置 → 键盘 → 快捷键 → OBS Studio"></p>`
+  }
+];
 
 /* 杂物间 · 想法：短笔记
   { date: "2026-12-27", text: "一句话想法", tags: ["随想"] }
