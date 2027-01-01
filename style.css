@@ -389,6 +389,9 @@ body.drawer-open .drawer-scrim { opacity: 1; visibility: visible; transition: op
 .idea__title { margin: 0; font-size: 17px; font-weight: 650; line-height: 1.4; }
 .idea__date { color: var(--on-surface-variant); font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .idea__text { margin: 0; font-size: 15px; white-space: pre-wrap; }
+.idea__html { margin-top: 10px; }
+.idea__html p { margin: 0; }
+.idea__html img { display: block; max-width: 100%; height: auto; border-radius: 12px; }
 .idea__foot { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
 
 .video-embed {
